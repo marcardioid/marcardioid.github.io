@@ -28,14 +28,14 @@ ENABLE_HOME_IDENTITY_NAME = False
 ENABLE_TOC = True
 ENABLE_SIDENOTES = True
 ENABLE_EXTERNAL_LINK_STYLE = True
-ENABLE_TOY = True
+ENABLE_TOY = False
 
 TWITTER_USERNAME = "@marcardioid"
 SOCIAL_PROFILE_URLS = [
     "https://twitter.com/marcardioid",
     "https://github.com/marcardioid",
 ]
-INDEX_DESCRIPTION = "Principal Engineer at JET writing about architecture, engineering leadership, and data-intensive platforms."
+INDEX_DESCRIPTION = "Principal Engineer at Just Eat Takeaway.com writing about architecture, engineering leadership, and data-intensive platforms."
 
 NAVIGATION_ITEMS = [
     ("/", "home", "Home"),
