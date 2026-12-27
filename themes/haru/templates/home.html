@@ -52,7 +52,7 @@
 									<source
 										type="image/webp"
 										srcset="{{ profile_home_image_base }}/portrait-136.webp 136w, {{ profile_home_image_base }}/portrait-204.webp 204w, {{ profile_home_image_base }}/portrait-408.webp 408w"
-										sizes="(max-width: 767px) 136px, 204px"
+										sizes="(max-width: 767px) 80px, 204px"
 									>
 									<img class="home-avatar" alt="Portrait of {{ SITE_AUTHOR }}" src="{{ profile_home_image_base }}/{{ SOCIAL_IMAGE_FILENAME }}" width="204" height="248" fetchpriority="high" decoding="async">
 								</picture>
@@ -70,13 +70,7 @@
 							<div class="home-body">
 								{{ page.content }}
 							</div>
-							<a class="cta-reply-button" href="mailto:mail@marcsleegers.com?subject=Hello">
-								<svg class="cta-reply-button__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-									<path d="M3.75 6.75h16.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5v-7.5a1.5 1.5 0 0 1 1.5-1.5Z" />
-									<path d="m3 7.5 9 6 9-6" />
-								</svg>
-								<span>Get in touch</span>
-							</a>
+							<p class="home-contact">Say hello at <a href="mailto:mail@marcsleegers.com?subject=Hello">mail@marcsleegers.com</a>.</p>
 						</div>
 						{% if ENABLE_TOY %}
 						{% assets filters="svgo", output="toys/cherry-blossom-grove/svg/cherry-blossom.min.svg", "toys/cherry-blossom-grove/svg/cherry-blossom.svg" %}
