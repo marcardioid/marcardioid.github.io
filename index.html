@@ -14,7 +14,7 @@
 
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Principal Engineer at Just Eat Takeaway.com writing about architecture, engineering leadership, and data-intensive platforms.">
+	<meta name="description" content="I’m Marc Sleegers, a principal engineer responsible for the data and machine learning platforms at Just Eat Takeaway.com. I make games in my spare time.">
 	<meta name="author" content="Marc Sleegers">
 	<link rel="canonical" href="https://marcsleegers.com/"/>
 
@@ -27,11 +27,11 @@
 	<meta name="twitter:creator" content="@marcardioid">
 	<meta name="twitter:site" content="@marcardioid">
 	<meta name="twitter:title" content="Marc Sleegers">
-	<meta name="twitter:description" content="Principal Engineer at Just Eat Takeaway.com writing about architecture, engineering leadership, and data-intensive platforms.">
+	<meta name="twitter:description" content="I’m Marc Sleegers, a principal engineer responsible for the data and machine learning platforms at Just Eat Takeaway.com. I make games in my spare time.">
 	<meta name="twitter:image" content="https://marcsleegers.com/images/icons/portrait.jpg">
 	<meta name="twitter:image:alt" content="Portrait of Marc Sleegers">
 	<meta property="og:title" content="Marc Sleegers">
-	<meta property="og:description" content="Principal Engineer at Just Eat Takeaway.com writing about architecture, engineering leadership, and data-intensive platforms.">
+	<meta property="og:description" content="I’m Marc Sleegers, a principal engineer responsible for the data and machine learning platforms at Just Eat Takeaway.com. I make games in my spare time.">
 	<meta property="og:image" content="https://marcsleegers.com/images/icons/portrait.jpg">
 	<meta property="og:image:alt" content="Portrait of Marc Sleegers">
 	<meta property="og:site_name" content="Marc Sleegers">
@@ -62,17 +62,17 @@
 	</script>
 	<!-- Stylesheets and Web Fonts -->
 	<link rel="stylesheet" href="https://marcsleegers.com/theme/style.min.css" type="text/css">
+	<link rel="stylesheet" href="https://marcsleegers.com/theme/home.min.css">
 	<script src="https://marcsleegers.com/theme/js/theme-toggle.min.js"></script>
-	<script src="https://marcsleegers.com/theme/js/site-header-sticky.min.js" defer></script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css?family=Lora:600,700|Source+Sans+3:ital,wght@0,400..700;1,400..700|IBM+Plex+Mono:400,500,700&display=swap" rel="stylesheet" type="text/css">
+	<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet" type="text/css">
 
 	<!-- Favicons -->
 	<link rel="apple-touch-icon" href="https://marcsleegers.com/images/icons/apple-touch-icon.png">
 
-	<link rel="icon" type="image/png" href="https://marcsleegers.com/images/icons/favicon-16x16.png" sizes="16x16">
-	<link rel="icon" type="image/png" href="https://marcsleegers.com/images/icons/favicon-32x32.png" sizes="32x32">
+	<link rel="icon" type="image/png" href="https://marcsleegers.com/images/icons/favicon-16x16.png?v=pixel-m" sizes="16x16">
+	<link rel="icon" type="image/png" href="https://marcsleegers.com/images/icons/favicon-32x32.png?v=pixel-m" sizes="32x32">
 	<link rel="manifest" href="https://marcsleegers.com/images/icons/site.webmanifest">
 
 	<meta name="color-scheme" content="light dark">
@@ -106,33 +106,66 @@
 
 		<main id="main-content" tabindex="-1">
 			<article>
-					<section class="home-layout">
-						<div class="home-identity">
-							<a class="home-identity-link home-avatar-link" href="/" tabindex="-1">
-								<picture>
-									<source
-										type="image/webp"
-										srcset="https://marcsleegers.com/images/icons/portrait-136.webp 136w, https://marcsleegers.com/images/icons/portrait-204.webp 204w, https://marcsleegers.com/images/icons/portrait-408.webp 408w"
-										sizes="(max-width: 767px) 80px, 204px"
-									>
-									<img class="home-avatar" alt="Portrait of Marc Sleegers" src="https://marcsleegers.com/images/icons/portrait.jpg" width="204" height="248" fetchpriority="high" decoding="async">
-								</picture>
-							</a>
-						</div>
-						<div class="home-copy">
-							<h1 class="home-heading">Hi, I&#8217;m Marc&nbsp;<span class="wave-emoji" role="img" aria-label="Waving hand" tabindex="0">👋</span></h1>
-							<div class="home-body">
-								<p>I’m a Principal Engineer at <a class="external-link" href="https://www.justeattakeaway.com" rel="noopener noreferrer" target="_blank">Just Eat Takeaway.com</a>, responsible for the Data Platform. I lead cross-functional delivery and build systems that turn complex data into actionable decisions. Previously, I was a Principal Engineer at <a class="external-link" href="https://nike.com" rel="noopener noreferrer" target="_blank">Nike</a> and a Machine Learning Consultant at <a class="external-link" href="https://www.avanade.com" rel="noopener noreferrer" target="_blank">Avanade</a>.</p>
-<p>Over the past decade, I’ve focused on making large systems easier to build, understand, and run. I enjoy mentoring engineers and engineering managers as they grow into larger roles.</p>
-<p>Outside of work, I’m a published author, <a href="/splash/" rel="noopener noreferrer" target="_blank">a hobbyist game developer</a>, and a certified <span class="caps">PADI</span> Rescue Diver. To wind down I love reading fantasy novels, tinkering with home automation projects, and long-distance runs. I also look after Sam, our resident tortoise with a taste for cabbage.</p>
-							</div>
-							<p class="home-contact">Say hello at <a href="mailto:mail@marcsleegers.com?subject=Hello">mail@marcsleegers.com</a>.</p>
-						</div>
-					</section>
+	<header class="home-intro">
+		<button class="portrait" type="button" aria-label="Turn over Marc’s portrait" aria-pressed="false" disabled>
+			<picture class="portrait-front">
+				<source type="image/webp" srcset="https://marcsleegers.com/images/icons/portrait-136.webp 136w, https://marcsleegers.com/images/icons/portrait-204.webp 204w, https://marcsleegers.com/images/icons/portrait-408.webp 408w" sizes="76px">
+				<img class="home-avatar" alt="Portrait of Marc Sleegers" src="https://marcsleegers.com/images/icons/portrait.jpg" width="76" height="76" fetchpriority="high">
+			</picture>
+			<svg class="stamp" viewBox="0 0 76 76" aria-hidden="true">
+				<rect x="3" y="3" width="70" height="70" fill="#222643" stroke="#f4c947" stroke-width="6" stroke-dasharray="4 3"/>
+				<path d="M10 10H66V66H10Z" fill="none" stroke="#f4c947"/>
+				<g fill="#fff3cd" font-size="9" font-weight="600">
+					<text x="14" y="21">NL</text>
+					<text x="57" y="62">1</text>
+					<path d="m52 15 1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM22 48l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+					<circle cx="34" cy="17" r="1"/><circle cx="59" cy="40" r="1"/><circle cx="38" cy="56" r="1"/>
+				</g>
+				<g transform="rotate(-26 38 36)">
+					<circle cx="38" cy="36" r="12" fill="#f4c947"/>
+					<path d="M26 36a12 12 0 0 0 24 0Z" fill="#ee9650"/>
+					<path d="M51 31C74 38 56 41 38 41S2 38 25 31" fill="none" stroke="#fff3cd" stroke-width="2"/>
+				</g>
+				<g class="astronaut">
+					<image href="https://marcsleegers.com/images/icons/astronaut.webp" x="6" y="6" width="64" height="64"/>
+					<rect x="6" y="6" width="64" height="64" fill="none" stroke="#f4c947"/>
+				</g>
+			</svg>
+		</button>
+		<div>
+			<h1>Hi, I’m&nbsp;Marc</h1>
+			<p id="portrait-note" class="portrait-note" aria-live="polite" hidden>Also available as a freelance astronaut.&nbsp;🚀</p>
+		</div>
+	</header>
+
+	<div class="home-body"><p>I’m a Principal Engineer at <a class="company jet external-link" href="https://www.justeattakeaway.com/" rel="noopener noreferrer" target="_blank">Just Eat Takeaway.com</a>, where I’m responsible for the data and machine learning platforms. Previous: Principal Engineer at <a class="company nike external-link" href="https://www.nike.com/" rel="noopener noreferrer" target="_blank">Nike</a>, Machine Learning at <a class="company avanade external-link" href="https://www.avanade.com/" rel="noopener noreferrer" target="_blank">Avanade</a>, Director at <a class="company mtv external-link" href="https://www.mtv.com/" rel="noopener noreferrer" target="_blank"><span class="caps">MTV</span></a>.</p>
+<p>I studied computer science, discrete mathematics and investigative journalism. Somehow I’m always asking <em>“Where did that number come from?”</em></p>
+<p>To wind down, I tinker with home automation projects, play Dungeons <span class="amp">&amp;</span> Dragons and occasionally <a class="game-reel" href="/splash/" rel="noopener noreferrer" target="_blank">make games</a>. I also love long-distance runs and scuba diving. Luckily, in the Netherlands, you can do <em>both</em> below sea level.</p></div>
+
+
+	<footer class="home-contact">
+		<p>Say hello at <a href="mailto:mail@marcsleegers.com">mail@marcsleegers.com</a></p>
+		<div class="die-slot" hidden>
+			<button class="dice-reset" type="button" aria-label="Reset dice" hidden>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M20 5v6h-6M20 11a8 8 0 1 0-2 6.4"/>
+				</svg>
+			</button>
+			<button class="die" type="button" aria-label="Roll a twenty-sided die">
+				<span class="die-face" aria-hidden="true">
+					<svg viewBox="-25 -25 50 50">
+						<g class="facets" stroke="#50391a" stroke-linejoin="round" stroke-width="1.15"></g>
+					</svg>
+				</span>
+			</button>
+			<span class="roll-result" role="status" aria-atomic="true"></span>
+		</div>
+	</footer>
 			</article>
 		</main>
 
 	</div>
+	<script src="https://marcsleegers.com/theme/js/home.min.js" defer></script>
 </body>
 
 </html>

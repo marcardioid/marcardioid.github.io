@@ -8,14 +8,10 @@ function syncButton() {
     pauseButton.setAttribute("aria-pressed", String(!vid.paused));
 }
 
-function hideButton() {
-    pauseButton.hidden = true;
-}
-
 function applyMotionPreference() {
     if (motionQuery.matches) {
         vid.pause();
-        hideButton();
+        syncButton();
         return;
     }
 
