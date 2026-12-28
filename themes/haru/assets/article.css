@@ -1,3 +1,8 @@
+/* Allow space beside the reading column for the contents and sidenotes. */
+.article-page .container {
+    width: min(100% - 3rem, 86rem);
+}
+
 body.article-page article {
     max-width: 100%;
 }
@@ -51,16 +56,10 @@ article img.img-breakout {
     margin: var(--article-header-image-margin-top) 0 var(--article-header-image-margin-bottom);
 }
 
-.entry-header {
-    margin-bottom: 0;
-    padding-bottom: var(--space-5);
-    border-bottom: 0;
-}
-
 .article-layout > .entry-header {
     grid-area: header;
     width: 100%;
-    max-width: var(--article-header-breakout-width);
+    max-width: var(--reading-width);
     margin: 0 auto;
 }
 
@@ -85,7 +84,7 @@ article img.img-breakout {
 #reading-progress-fill {
     position: absolute;
     inset: 0;
-    background: var(--color-accent);
+    background: var(--yellow);
     transform: scaleX(0);
     transform-origin: left center;
     will-change: transform;
@@ -117,8 +116,6 @@ article img.img-breakout {
 .entry-content {
     margin-top: 0;
     max-width: var(--reading-width);
-    font-size: var(--font-size-body);
-    line-height: 1.72;
 }
 
 .entry-content p {
@@ -179,11 +176,8 @@ article img.img-breakout {
     display: block;
     margin: 0 0 0.85rem 0;
     color: var(--color-text-subtle);
-    font-family: var(--font-mono);
     font-size: var(--font-size-caption);
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .toc ul,
@@ -248,11 +242,8 @@ article img.img-breakout {
 .article-apparatus-title {
     margin: 0 0 var(--space-4) 0;
     color: var(--color-text-subtle);
-    font-family: var(--font-mono);
     font-size: var(--font-size-caption);
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .article-endnotes {
@@ -375,11 +366,8 @@ article img.img-breakout {
 #series p {
     margin: 0 0 0.75rem 0;
     color: var(--color-title);
-    font-family: var(--font-mono);
     font-size: var(--font-size-caption);
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 #series ol {
@@ -403,13 +391,9 @@ article img.img-breakout {
     display: inline-flex;
     align-items: center;
     color: var(--color-link);
-    font-family: var(--font-mono);
     font-size: var(--font-size-caption);
     font-weight: 600;
-    letter-spacing: 0.08em;
     text-underline-offset: var(--link-underline-offset);
-    text-decoration-thickness: var(--link-underline-thickness);
-    text-transform: uppercase;
 }
 
 .codehilitetable {
@@ -647,13 +631,6 @@ pre code {
 }
 
 @media only screen and (max-width: 1024px) {
-    .article-layout > .entry-header,
-    .article-layout .article-main {
-        width: 100%;
-        max-width: var(--reading-width);
-        margin: 0 auto;
-    }
-
     article img.img-breakout,
     .entry-header-image {
         width: 100%;
@@ -670,12 +647,6 @@ pre code {
 }
 
 @media only screen and (max-width: 767px) {
-    .entry-header {
-        margin-bottom: 0;
-        padding-bottom: var(--space-3);
-        border-bottom: none;
-    }
-
     .article-meta {
         display: block;
     }

@@ -24,11 +24,11 @@ ROBOTS_NOINDEX_DEFAULT = "noindex,follow"
 ENABLE_SITE_NAME = False
 ENABLE_NAVIGATION_ITEMS = False
 ENABLE_THEME_TOGGLE = True
-ENABLE_HOME_IDENTITY_NAME = False
+ENABLE_SELECTED_WORK = False
+ENABLE_COMPANY_LOGOS = False
 ENABLE_TOC = True
 ENABLE_SIDENOTES = True
 ENABLE_EXTERNAL_LINK_STYLE = True
-ENABLE_TOY = False
 
 TWITTER_USERNAME = "@marcardioid"
 SOCIAL_PROFILE_URLS = [
@@ -46,12 +46,8 @@ NAVIGATION_ITEMS = [
     ("/now/", "now", "Now"),
 ]
 
-GOOGLE_FONTS = [
-    "Lora:600,700",
-    "Source Sans 3:ital,wght@0,400..700;1,400..700",
-    "IBM Plex Mono:400,500,700",
-]
-GOOGLE_FONTS_BASE_URL = "https://fonts.googleapis.com/css"
+GOOGLE_FONTS = ["Instrument Sans:ital,wght@0,400..700;1,400..700"]
+GOOGLE_FONTS_BASE_URL = "https://fonts.googleapis.com/css2"
 
 SOCIAL_ICONS = [
     ("https://github.com/marcardioid", f"{SITE_AUTHOR} on GitHub", "github"),
