@@ -3,5 +3,11 @@
   "private": true,
   "devDependencies": {
     "svgo": "^4.1.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

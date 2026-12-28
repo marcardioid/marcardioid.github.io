@@ -1,6 +1,6 @@
 [project]
 name = "marcsleegers.com"
-version = "2.1.0"
+version = "2.1.1"
 description = "This module contains both the static files and the source files used to generate marcsleegers.com"
 readme = "README.md"
 requires-python = "==3.14.*"
@@ -21,3 +21,8 @@ dependencies = [
     "pelican-readtime",
     "rcssmin>=1.2.2",
 ]
+
+[tool.uv]
+# Pelican caps Pygments for an RST line separator issue this site does not use.
+# Remove when Pelican lifts its cap. See https://github.com/getpelican/pelican/issues/3586
+override-dependencies = ["pygments~=2.21.1"]
