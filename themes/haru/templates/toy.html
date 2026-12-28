@@ -38,31 +38,18 @@
 			--toy-stage-overhang: clamp(3.5rem, 9vw, 6rem);
 		}
 
-		.toy-page article {
-			max-width: 100%;
-		}
-
-		.toy-layout {
-			width: min(94%, 72rem);
-			margin: 0 auto;
-			padding: var(--space-5) var(--space-4) var(--space-7);
-		}
-
-		.toy-layout .page-intro {
-			margin-bottom: var(--space-5);
-		}
-
 		.toy-layout .content {
 			position: relative;
 			z-index: 1;
-			max-width: 64ch;
 			margin-bottom: var(--space-6);
 		}
 
 		.toy-stage {
 			position: relative;
 			z-index: 0;
-			width: 100%;
+			width: min(100vw - 3rem, 70rem);
+			left: 50%;
+			transform: translateX(-50%);
 			height: calc(var(--toy-stage-height) + var(--toy-stage-overhang));
 			margin-top: calc(var(--toy-stage-overhang) * -1);
 			overflow: visible;

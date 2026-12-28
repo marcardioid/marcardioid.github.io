@@ -6,7 +6,7 @@
 {% set profile_home_image_base = SITEURL ~ '/' ~ ICONS_PATH %}
 {% set profile_image_alt = SOCIAL_IMAGE_ALT | default('Portrait of ' ~ SITE_AUTHOR) %}
 
-{% block description %}{{ INDEX_DESCRIPTION }}{% endblock %}
+{% block description %}{{ page.summary | striptags | e }}{% endblock %}
 {% block canonical %}
 	<link rel="canonical" href="{{ home_url }}"/>
 {% endblock %}
@@ -18,11 +18,11 @@
 	<meta name="twitter:creator" content="{{ TWITTER_USERNAME }}">
 	<meta name="twitter:site" content="{{ TWITTER_USERNAME }}">
 	<meta name="twitter:title" content="{{ SITENAME }}">
-	<meta name="twitter:description" content="{{ INDEX_DESCRIPTION }}">
+	<meta name="twitter:description" content="{{ page.summary | striptags | e }}">
 	<meta name="twitter:image" content="{{ profile_image }}">
 	<meta name="twitter:image:alt" content="{{ profile_image_alt }}">
 	<meta property="og:title" content="{{ SITENAME }}">
-	<meta property="og:description" content="{{ INDEX_DESCRIPTION }}">
+	<meta property="og:description" content="{{ page.summary | striptags | e }}">
 	<meta property="og:image" content="{{ profile_image }}">
 	<meta property="og:image:alt" content="{{ profile_image_alt }}">
 	<meta property="og:site_name" content="{{ SITENAME }}">
@@ -44,54 +44,95 @@
 	</script>
 {% endblock %}
 
+{% block extra_styles %}
+	{% assets filters="rcssmin", output="home.min.css", "home.css" %}
+	<link rel="stylesheet" href="{{ SITEURL }}/{{ ASSET_URL }}">
+	{% endassets %}
+{% endblock %}
+
 {% block content %}
-					<section class="home-layout">
-						<div class="home-identity">
-							<a class="home-identity-link home-avatar-link" href="/" tabindex="-1">
-								<picture>
-									<source
-										type="image/webp"
-										srcset="{{ profile_home_image_base }}/portrait-136.webp 136w, {{ profile_home_image_base }}/portrait-204.webp 204w, {{ profile_home_image_base }}/portrait-408.webp 408w"
-										sizes="(max-width: 767px) 80px, 204px"
-									>
-									<img class="home-avatar" alt="Portrait of {{ SITE_AUTHOR }}" src="{{ profile_home_image_base }}/{{ SOCIAL_IMAGE_FILENAME }}" width="204" height="248" fetchpriority="high" decoding="async">
-								</picture>
-							</a>
-							{% if ENABLE_HOME_IDENTITY_NAME %}
-							<a class="home-identity-link home-name-link" href="/" tabindex="-1">
-								<p class="home-name">{{ SITENAME }}</p>
-							</a>
-							{% endif %}
-						</div>
-						<div class="home-copy">
-							{% set has_wave_emoji = '👋' in page.title %}
-							{% set home_heading_text = page.title | replace('👋', '') | trim %}
-							<h1 class="home-heading">{{ home_heading_text }}{% if has_wave_emoji %}<span class="wave-emoji" role="img" aria-label="Waving hand" tabindex="0">👋</span>{% endif %}</h1>
-							<div class="home-body">
-								{{ page.content }}
-							</div>
-							<p class="home-contact">Say hello at <a href="mailto:mail@marcsleegers.com?subject=Hello">mail@marcsleegers.com</a>.</p>
-						</div>
-						{% if ENABLE_TOY %}
-						{% assets filters="svgo", output="toys/cherry-blossom-grove/svg/cherry-blossom.min.svg", "toys/cherry-blossom-grove/svg/cherry-blossom.svg" %}
-						<div class="home-toy">
-							<canvas id="cherry-blossom-canvas" data-cherry-blossom-svg="{{ SITEURL }}/{{ ASSET_URL }}" aria-hidden="true"></canvas>
-							<noscript>
-								<img class="home-toy-fallback" src="{{ SITEURL }}/{{ ASSET_URL }}" alt="" loading="lazy">
-							</noscript>
-							<p id="cherry-blossom-hint" class="toy-hint" hidden aria-hidden="true"></p>
-						</div>
-						{% endassets %}
-						{% endif %}
-					</section>
+	<header class="home-intro">
+		<button class="portrait" type="button" aria-label="Turn over Marc’s portrait" aria-pressed="false" disabled>
+			<picture class="portrait-front">
+				<source type="image/webp" srcset="{{ profile_home_image_base }}/portrait-136.webp 136w, {{ profile_home_image_base }}/portrait-204.webp 204w, {{ profile_home_image_base }}/portrait-408.webp 408w" sizes="76px">
+				<img class="home-avatar" alt="{{ profile_image_alt }}" src="{{ profile_image }}" width="76" height="76" fetchpriority="high">
+			</picture>
+			<svg class="stamp" viewBox="0 0 76 76" aria-hidden="true">
+				<rect x="3" y="3" width="70" height="70" fill="#222643" stroke="#f4c947" stroke-width="6" stroke-dasharray="4 3"/>
+				<path d="M10 10H66V66H10Z" fill="none" stroke="#f4c947"/>
+				<g fill="#fff3cd" font-size="9" font-weight="600">
+					<text x="14" y="21">NL</text>
+					<text x="57" y="62">1</text>
+					<path d="m52 15 1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM22 48l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+					<circle cx="34" cy="17" r="1"/><circle cx="59" cy="40" r="1"/><circle cx="38" cy="56" r="1"/>
+				</g>
+				<g transform="rotate(-26 38 36)">
+					<circle cx="38" cy="36" r="12" fill="#f4c947"/>
+					<path d="M26 36a12 12 0 0 0 24 0Z" fill="#ee9650"/>
+					<path d="M51 31C74 38 56 41 38 41S2 38 25 31" fill="none" stroke="#fff3cd" stroke-width="2"/>
+				</g>
+				<g class="astronaut">
+					<image href="{{ profile_home_image_base }}/astronaut.webp" x="6" y="6" width="64" height="64"/>
+					<rect x="6" y="6" width="64" height="64" fill="none" stroke="#f4c947"/>
+				</g>
+			</svg>
+		</button>
+		<div>
+			<h1>{{ page.title }}</h1>
+			<p id="portrait-note" class="portrait-note" aria-live="polite" hidden>Also available as a freelance astronaut.&nbsp;🚀</p>
+		</div>
+	</header>
+
+	<div class="home-body{% if ENABLE_COMPANY_LOGOS %} with-logos{% endif %}">{{ page.content }}</div>
+
+	{% if ENABLE_SELECTED_WORK %}
+	<section class="home-projects" aria-labelledby="projects">
+		<h2 id="projects">Selected work</h2>
+		<ul>
+			<li>
+				<a href="{{ SITEURL }}/splash/" target="_blank" rel="noopener noreferrer">
+					<i class="gamepad" aria-hidden="true"></i>
+					<span>Game reel</span>
+					<small>Highlights from games I’ve made</small>
+				</a>
+			</li>
+			<li>
+				<a href="https://research.ou.nl/en/publications/shepherd-a-generic-approach-to-automating-website-login/" target="_blank" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+						<path d="M5 2.5h9l5.5 5.5v13.5H5zM14 3v5h5M8.5 12h7.5m-7.5 3.5H14"/>
+					</svg>
+					<span>Shepherd</span>
+					<small>A paper I co-wrote on website logins</small>
+				</a>
+			</li>
+		</ul>
+	</section>
+	{% endif %}
+
+	<footer class="home-contact">
+		<p>Say hello at <a href="mailto:mail@marcsleegers.com">mail@marcsleegers.com</a></p>
+		<div class="die-slot" hidden>
+			<button class="dice-reset" type="button" aria-label="Reset dice" hidden>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M20 5v6h-6M20 11a8 8 0 1 0-2 6.4"/>
+				</svg>
+			</button>
+			<button class="die" type="button" aria-label="Roll a twenty-sided die">
+				<span class="die-face" aria-hidden="true">
+					<svg viewBox="-25 -25 50 50">
+						<g class="facets" stroke="#50391a" stroke-linejoin="round" stroke-width="1.15"></g>
+					</svg>
+				</span>
+			</button>
+			<span class="roll-result" role="status" aria-atomic="true"></span>
+		</div>
+	</footer>
 {% endblock %}
 
 {% block footer %}{% endblock %}
 
 {% block extra_scripts %}
-	{% if ENABLE_TOY %}
-	{% assets filters="rjsmin", output="toys/cherry-blossom-grove/js/cherry-blossom-grove.min.js", "toys/cherry-blossom-grove/js/cherry-blossom-grove.js" %}
+	{% assets filters="rjsmin", output="js/home.min.js", "js/portrait.js", "js/die.js" %}
 	<script src="{{ SITEURL }}/{{ ASSET_URL }}" defer></script>
 	{% endassets %}
-	{% endif %}
 {% endblock %}
