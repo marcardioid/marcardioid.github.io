@@ -4,6 +4,12 @@
     const template = slot.querySelector('.die');
     const dice = new Set();
     let frame = 0;
+    // roll() saves a one-shot callback to settle the chosen value if reflow
+    // interrupts the throw. On a natural one, implode() replaces it with
+    // just the pending removal or relocation. Normal completion clears it,
+    // and reset or restart discards it. reflow() must cancel the frame and
+    // clear the callback before invoking it so no effect runs twice.
+    let completePending;
     const status = slot.querySelector('[role="status"]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const turn = 2 * Math.PI;
@@ -237,6 +243,7 @@
 
     function finish(die) {
         frame = 0;
+        completePending = null;
         delete die.dataset.rolling;
         die.querySelector('.die-face').style.transform = '';
     }
@@ -253,11 +260,13 @@
             if (point) move(die, point);
             return false;
         }
-        if (reduced.matches) {
+        if (reduced.matches || start === null) {
             if (!vanish()) finish(die);
             return;
         }
 
+        // The one was already announced. Only the disappearance is pending.
+        completePending = () => { vanish(); };
         let moved = false;
         function tick(now) {
             const elapsed = Math.max(0, now - start);
@@ -269,6 +278,7 @@
             } else if (!moved) {
                 // Relocate while invisible, even if a slow frame skipped zero.
                 moved = true;
+                completePending = null;
                 if (vanish()) return;
                 scale = 0;
             } else if (elapsed < 920) {
@@ -327,7 +337,7 @@
         let message = 'You rolled ' + value;
         if (value === 1 || value === 20) {
             die.dataset.critical = value;
-            if (!reduced.matches) burst(die);
+            if (!reduced.matches && now !== null) burst(die);
             if (value === 1) {
                 message = dice.size > 1 ? 'Natural one! Die lost.' : 'Natural one! Last die relocated.';
                 die.dataset.rolling = 'implode';
@@ -341,8 +351,8 @@
                 }
             }
         }
-        status.textContent = message;
         if (value !== 1) finish(die);
+        return message;
     }
 
     function roll(event) {
@@ -366,7 +376,7 @@
             const point = placement(from, die);
             if (point) move(die, point);
             else if (first) return restart();
-            settle(die, value, performance.now());
+            status.textContent = settle(die, value, performance.now());
             return;
         }
         const home = slot.getBoundingClientRect();
@@ -377,6 +387,8 @@
         let leg = 1;
         status.textContent = '';
         die.dataset.rolling = 'throw';
+        // Reflow invalidates the trajectory, but the result is already chosen.
+        completePending = () => settle(die, value, null);
 
         function tick(now) {
             const t = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - start) / shot.duration));
@@ -397,7 +409,7 @@
             move(die, { x, y }, home);
             draw(die, turn * ease, spin);
             if (t < 1) frame = requestAnimationFrame(tick);
-            else settle(die, value, now);
+            else status.textContent = settle(die, value, now);
         }
         frame = requestAnimationFrame(tick);
     }
@@ -413,9 +425,12 @@
     function restart() {
         cancelAnimationFrame(frame);
         frame = 0;
+        completePending = null;
+        const hadFocus = slot.contains(document.activeElement);
         reset.hidden = true;
         updateArrow();
-        replaceDice();
+        const fresh = replaceDice();
+        if (hadFocus) fresh.focus({ preventScroll: true });
     }
 
     const arrow = reset.querySelector('svg');
@@ -460,6 +475,7 @@
         updateArrow();
         cancelAnimationFrame(frame);
         frame = 0;
+        completePending = null;
 
         if (!reduced.matches) {
             // Stagger the pops in shuffled order. Keep even a crowded board quick.
@@ -496,13 +512,21 @@
         reset.hidden = true;
         reset.disabled = false;
         updateArrow();
-        fresh.focus({ preventScroll: true });
+        // Disabling Reset can put focus on the body. Respect a subsequent Tab away.
+        if (document.activeElement === document.body || slot.contains(document.activeElement)) {
+            fresh.focus({ preventScroll: true });
+        }
         status.textContent = 'Dice reset.';
     }
 
     function reflow() {
         if (reset.hidden || reset.disabled) return;
         cancelAnimationFrame(frame);
+        const complete = completePending;
+        completePending = null;
+        // Announce the roll and any space-related changes together.
+        const result = complete?.();
+        const count = dice.size;
         for (const die of dice) {
             finish(die);
             die.querySelectorAll('.spark').forEach(spark => spark.remove());
@@ -512,8 +536,16 @@
             const point = placement(from, die);
             if (point) move(die, point);
             else if (dice.size > 1) removeDie(die);
-            else return restart();
+            else {
+                restart();
+                status.textContent = (result ? result + ' ' : '') + 'Not enough room. Dice reset.';
+                return;
+            }
         }
+        if (dice.size < count) {
+            status.textContent = (result ? result + ' ' : '') + 'Space limited. ' +
+                (dice.size === 1 ? 'One die remains.' : dice.size + ' dice remain.');
+        } else if (result) status.textContent = result;
     }
 
     template.remove();
