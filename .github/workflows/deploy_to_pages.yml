@@ -3,8 +3,11 @@ name: 🚀 Deploy to GitHub Pages
 on:
   push:
     branches: [ src ]
-    
   workflow_dispatch:
+  schedule:
+    # Rebuild on January 1 to refresh the copyright year.
+    - cron: "42 1 1 1 *"
+      timezone: "Europe/Amsterdam"
 
 concurrency:
   group: deploy-${{ github.ref }}

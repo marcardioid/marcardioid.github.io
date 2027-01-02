@@ -29,6 +29,7 @@ make build-prod
 
 - Pull requests targeting `src` run the `✅ Validate` workflow.
 - Pushes to `src` run the `🚀 Deploy to GitHub Pages` workflow.
+- The same workflow runs every January 1 at 01:42 Amsterdam time to refresh the copyright year.
 - Scheduled link audits run the `🔗 Monthly Link Audit` workflow.
 - GitHub Actions installs both Python and Node dependencies through `make sync` before building.
 

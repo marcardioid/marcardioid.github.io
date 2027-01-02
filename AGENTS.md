@@ -16,7 +16,7 @@ Primary workflow uses source content/config, not hand-editing files in `output/`
 - The `src` branch is the source-of-truth branch for authored content, theme changes, and configuration.
 - GitHub Pages output is deployed to `gh-pages` from generated files in `output/publish/`.
 - Always change source files in this repository (`content/`, `themes/`, config) and never hand-edit deployed artifacts.
-- Deployment behavior is defined in `.github/workflows/deploy_to_pages.yml`.
+- `.github/workflows/deploy_to_pages.yml` runs on pushes to `src`, on manual dispatch, and every January 1 at 01:42 Amsterdam time to refresh the copyright year.
 
 ## Versioning
 - The site version lives in `pyproject.toml` (`version`). It versions the site as a product, not its content: publishing articles never bumps it.
